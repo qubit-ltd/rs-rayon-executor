@@ -91,9 +91,9 @@ where
             Ok(None) => {
                 let kill_error = child.kill().err();
                 if let Some(error) = &kill_error {
-                    // Child::kill can report InvalidInput when the process exited
-                    // between try_wait and kill. Observe that status before
-                    // classifying the watchdog as a timeout.
+                    // Child::kill can report InvalidInput when the process
+                    // exited between try_wait and kill. Observe that status
+                    // before classifying the watchdog as a timeout.
                     if error.kind() == io::ErrorKind::InvalidInput {
                         match child.try_wait() {
                             Ok(Some(status)) => return Ok(status),

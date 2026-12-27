@@ -34,7 +34,7 @@ fn test_wait_without_tokio_runtime() {
         .expect("service should build");
     let waker = std::task::Waker::from(Arc::new(ThreadWake(std::thread::current())));
     let mut cx = std::task::Context::from_waker(&waker);
-    let mut future = Box::pin(service.await_termination());
+    let mut future = std::pin::pin!(service.await_termination());
     assert!(Future::poll(future.as_mut(), &mut cx).is_pending());
 
     let stopping = service.clone();

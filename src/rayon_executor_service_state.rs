@@ -638,9 +638,9 @@ mod task_id_tests {
         let state = RayonExecutorServiceState::new(1, 1);
         let accepted = admit(&state, job());
         let mut capacity = state.capacity_changes();
-        let mut capacity_wait = Box::pin(capacity.changed());
+        let mut capacity_wait = std::pin::pin!(capacity.changed());
         let mut termination = state.subscribe_termination();
-        let mut termination_wait = Box::pin(termination.changed());
+        let mut termination_wait = std::pin::pin!(termination.changed());
         let counter = Arc::new(Counter(AtomicUsize::new(0)));
         let waker = Waker::from(Arc::clone(&counter));
         let mut context = Context::from_waker(&waker);

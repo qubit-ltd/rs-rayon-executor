@@ -1,14 +1,13 @@
 [package]
 name = "qubit-rayon-executor"
-version = "0.9.3"
+version = "0.9.4"
 publish = true
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
 license = "Apache-2.0"
 repository = "https://github.com/qubit-ltd/rs-rayon-executor"
 description = "Rayon-backed CPU-bound executor service for Qubit Rust libraries"
-homepage = "https://github.com/qubit-ltd/rs-rayon-executor"
 documentation = "https://docs.rs/qubit-rayon-executor"
 readme = "README.md"
 keywords = ["rayon", "executor", "cpu", "concurrency"]
@@ -46,10 +45,10 @@ required-features = ["async-wait"]
 rayon = "^1.12"
 thiserror = "^2.0"
 tokio = { version = "^1.54", features = ["sync"], optional = true }
-
 parking_lot = "^0.12"
+
 qubit-executor = { version = "^0.9" }
-qubit-function = "^0.18"
+qubit-function = "^0.19"
 
 [dev-dependencies]
 serde_json = "^1.0"

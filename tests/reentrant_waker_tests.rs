@@ -118,14 +118,14 @@ fn test_late_termination_subscriber_does_not_rewake_existing_waiter() {
     let count = Arc::new(CountWake(AtomicUsize::new(0)));
     let waker = std::task::Waker::from(Arc::clone(&count));
     let mut cx = std::task::Context::from_waker(&waker);
-    let mut first = Box::pin(service.await_termination());
+    let mut first = std::pin::pin!(service.await_termination());
     assert!(Future::poll(first.as_mut(), &mut cx).is_pending());
 
     service.shutdown();
     let wakes_after_termination = count.0.load(Ordering::SeqCst);
     assert!(wakes_after_termination > 0, "termination should wake the first waiter");
 
-    let mut late = Box::pin(service.await_termination());
+    let mut late = std::pin::pin!(service.await_termination());
     assert!(Future::poll(late.as_mut(), &mut cx).is_ready());
     assert_eq!(
         count.0.load(Ordering::SeqCst),
