@@ -807,21 +807,30 @@ mod dependency_source_tests {
     use super::fixture_manifest;
     use super::registry_packages;
 
-    fn metadata(source: &str, version: &str) -> serde_json::Value {
+    const RAYON_VERSION: &str = env!("CARGO_PKG_VERSION");
+    const RAYON_REQUIREMENT: &str = concat!(
+        "^",
+        env!("CARGO_PKG_VERSION_MAJOR"),
+        ".",
+        env!("CARGO_PKG_VERSION_MINOR")
+    );
+
+    fn metadata(source: &str) -> serde_json::Value {
+        let rayon_id = format!("qubit-rayon-executor {RAYON_VERSION} ({source})");
         serde_json::json!({
             "resolve": {
                 "root": "fixture 0.1.0 (path+file:///tmp/fixture)",
                 "nodes": [
                     {"id":"fixture 0.1.0 (path+file:///tmp/fixture)","deps":[
-                        {"name":"qubit_rayon_executor","pkg":"qubit-rayon-executor 0.9.0 (registry+https://github.com/rust-lang/crates.io-index)"},
+                        {"name":"qubit_rayon_executor","pkg":rayon_id},
                         {"name":"qubit_executor","pkg":"qubit-executor 0.9.2 (registry+https://github.com/rust-lang/crates.io-index)"}
                     ],"features":[]},
-                    {"id":"qubit-rayon-executor 0.9.0 (registry+https://github.com/rust-lang/crates.io-index)","features":["async-wait"]},
+                    {"id":rayon_id,"features":["async-wait"]},
                     {"id":"qubit-executor 0.9.2 (registry+https://github.com/rust-lang/crates.io-index)","features":[]}
                 ]
             },
             "packages": [
-                {"id":"qubit-rayon-executor 0.9.0 (registry+https://github.com/rust-lang/crates.io-index)","name":"qubit-rayon-executor","version":version,"source":source},
+                {"id":rayon_id,"name":"qubit-rayon-executor","version":RAYON_VERSION,"source":source},
                 {"id":"qubit-executor 0.9.2 (registry+https://github.com/rust-lang/crates.io-index)","name":"qubit-executor","version":"0.9.2","source":"registry+https://github.com/rust-lang/crates.io-index"}
             ]
         })
@@ -829,53 +838,66 @@ mod dependency_source_tests {
 
     #[test]
     fn test_source_manifest_uses_local_rayon_and_registry_executor() {
-        let manifest = fixture_manifest("0.9", "^0.9.2", &[], "", DependencySource::Source);
-        assert!(manifest.contains("qubit-rayon-executor = { version = \"0.9\", path ="));
+        let manifest = fixture_manifest(RAYON_REQUIREMENT, "^0.9.2", &[], "", DependencySource::Source);
+        assert!(manifest.contains(&format!(
+            "qubit-rayon-executor = {{ version = \"{RAYON_REQUIREMENT}\", path ="
+        )));
         assert!(!manifest.contains("[patch.crates-io]"));
     }
 
     #[test]
     fn test_registry_manifest_keeps_versions_features_and_tokio_without_overrides() {
-        let doc_toml =
-            "qubit-executor = \"0.9.2\"\nqubit-rayon-executor = { version = \"0.9\", features = [\"async-wait\"] }\n";
-        let features = documented_dependency_features(doc_toml, "qubit-rayon-executor", "guide.md");
+        let rayon_dependency =
+            format!("qubit-rayon-executor = {{ version = \"{RAYON_REQUIREMENT}\", features = [\"async-wait\"] }}");
+        let doc_toml = format!("qubit-executor = \"0.9.2\"\n{rayon_dependency}\n");
+        let features = documented_dependency_features(&doc_toml, "qubit-rayon-executor", "guide.md");
         assert_eq!(features, ["async-wait"]);
         let manifest = fixture_manifest(
-            "0.9",
+            RAYON_REQUIREMENT,
             "^0.9.2",
             &features,
             "tokio = { version = \"1.54\", features = [\"macros\", \"rt-multi-thread\"] }",
             DependencySource::Registry,
         );
         assert!(manifest.contains("qubit-executor = \"^0.9.2\""));
-        assert!(manifest.contains("qubit-rayon-executor = { version = \"0.9\", features = [\"async-wait\"] }"));
+        assert!(manifest.contains(&rayon_dependency));
         assert!(manifest.contains("tokio = { version = \"1.54\", features = [\"macros\", \"rt-multi-thread\"] }"));
         assert!(!manifest.contains("path ="));
         assert!(!manifest.contains("[patch"));
         assert!(!manifest.contains("[replace"));
 
-        let changed_doc_toml =
-            "qubit-rayon-executor = { version = \"0.9\", features = [\"async-wait\", \"custom-feature\"] }";
-        let changed_features = documented_dependency_features(changed_doc_toml, "qubit-rayon-executor", "guide.md");
-        let changed_manifest = fixture_manifest("0.9", "^0.9.2", &changed_features, "", DependencySource::Registry);
+        let changed_doc_toml = format!(
+            "qubit-rayon-executor = {{ version = \"{RAYON_REQUIREMENT}\", features = [\"async-wait\", \"custom-feature\"] }}"
+        );
+        let changed_features = documented_dependency_features(&changed_doc_toml, "qubit-rayon-executor", "guide.md");
+        let changed_manifest = fixture_manifest(
+            RAYON_REQUIREMENT,
+            "^0.9.2",
+            &changed_features,
+            "",
+            DependencySource::Registry,
+        );
         assert!(changed_manifest.contains("features = [\"async-wait\", \"custom-feature\"]"));
     }
 
     #[test]
     fn test_registry_metadata_accepts_only_crates_io_packages_and_expected_version() {
-        let valid = metadata("registry+https://github.com/rust-lang/crates.io-index", "0.9.0");
-        let resolved = registry_packages(&valid, &[("qubit-rayon-executor", None), ("qubit-executor", None)])
-            .expect("crates.io dependencies should pass");
-        assert_eq!(resolved[0].1, "0.9.0");
+        let valid = metadata("registry+https://github.com/rust-lang/crates.io-index");
+        let resolved = registry_packages(
+            &valid,
+            &[("qubit-rayon-executor", Some(RAYON_VERSION)), ("qubit-executor", None)],
+        )
+        .expect("crates.io dependencies should pass");
+        assert_eq!(resolved[0].1, RAYON_VERSION);
         assert_eq!(resolved[0].2, ["async-wait"]);
 
-        let path = metadata("path+file:///tmp/rs-rayon-executor", "0.9.0");
+        let path = metadata("path+file:///tmp/rs-rayon-executor");
         assert!(
             registry_packages(&path, &[("qubit-rayon-executor", None), ("qubit-executor", None)])
                 .expect_err("path package should be rejected")
                 .contains("path+file")
         );
-        let custom_registry = metadata("registry+https://github.com/rust-lang/crates.io-index.example", "0.9.0");
+        let custom_registry = metadata("registry+https://github.com/rust-lang/crates.io-index.example");
         assert!(
             registry_packages(
                 &custom_registry,
@@ -889,13 +911,19 @@ mod dependency_source_tests {
                 .expect_err("missing package should be rejected")
                 .contains("missing-executor")
         );
+        let different_version = format!("{RAYON_VERSION}-different");
         assert!(
             registry_packages(
                 &valid,
-                &[("qubit-rayon-executor", Some("0.9.1")), ("qubit-executor", None)]
+                &[
+                    ("qubit-rayon-executor", Some(&different_version)),
+                    ("qubit-executor", None)
+                ]
             )
             .expect_err("a version different from the requested acceptance version must fail")
-            .contains("resolved version 0.9.0, expected 0.9.1")
+            .contains(&format!(
+                "resolved version {RAYON_VERSION}, expected {different_version}"
+            ))
         );
     }
 }

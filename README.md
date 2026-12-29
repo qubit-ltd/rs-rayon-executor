@@ -17,8 +17,8 @@ Add both crates from crates.io. Submission methods require the executor trait:
 
 ```toml
 [dependencies]
-qubit-executor = "0.9.0"
-qubit-rayon-executor = "0.9"
+qubit-executor = "^0.10"
+qubit-rayon-executor = "^0.10"
 ```
 
 Rust 1.94 or later is required.
@@ -87,7 +87,7 @@ see the [API documentation](https://docs.rs/qubit-rayon-executor) or the
 
 ## Testing
 
-For source development, Cargo resolves `qubit-executor` `^0.9` from crates.io.
+For source development, Cargo resolves `qubit-executor` `^0.10` from crates.io.
 The normal documentation test command below uses this `Source` setup. To check
 the published crates.io combination instead, run the ignored registry smoke
 test explicitly:

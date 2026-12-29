@@ -1,6 +1,6 @@
 [package]
 name = "qubit-rayon-executor"
-version = "0.9.4"
+version = "0.10.0"
 publish = true
 edition = "2024"
 rust-version = "1.100.1"
@@ -47,8 +47,8 @@ thiserror = "^2.0"
 tokio = { version = "^1.54", features = ["sync"], optional = true }
 parking_lot = "^0.12"
 
-qubit-executor = { version = "^0.9" }
 qubit-function = "^0.19"
+qubit-executor = "^0.10"
 
 [dev-dependencies]
 serde_json = "^1.0"
