@@ -15,8 +15,8 @@ Qubit Rayon Executor 为需要处理 CPU 密集型同步任务的 Rust 库提供
 
 ```toml
 [dependencies]
-qubit-executor = "^0.10"
-qubit-rayon-executor = "^0.10"
+qubit-executor = "^0.11"
+qubit-rayon-executor = "^0.11"
 ```
 
 本 crate 需要 Rust 1.94 或更高版本。
@@ -70,7 +70,7 @@ CPU 密集型任务适合由 Rayon 调度；耗时的阻塞 IO 会占用本应�
 
 ## 测试
 
-从源码参与开发时，Cargo 从 crates.io 解析 `qubit-executor` `^0.10`。
+从源码参与开发时，Cargo 从 crates.io 解析 `qubit-executor` `^0.11`。
 普通文档测试命令使用上述 `Source` 配置。若要验证已发布的 crates.io
 依赖组合，请显式运行被忽略的 Registry smoke test：
 

@@ -1,6 +1,6 @@
 # Qubit Rayon Executor 用户手册
 
-[English guide](user_guide.md) | 适用于 `qubit-rayon-executor` `^0.10` 与 Rust 1.94+
+[English guide](user_guide.md) | 适用于 `qubit-rayon-executor` `^0.11` 与 Rust 1.94+
 
 ## 手册目标与读者
 
@@ -33,8 +33,8 @@
 
 ```toml
 [dependencies]
-qubit-executor = "^0.10"
-qubit-rayon-executor = "^0.10"
+qubit-executor = "^0.11"
+qubit-rayon-executor = "^0.11"
 ```
 
 从源码 checkout 验证下方示例可在仓库根目录运行
@@ -86,8 +86,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ```toml
 [dependencies]
-qubit-executor = "^0.10"
-qubit-rayon-executor = { version = "^0.10", features = ["async-wait"] }
+qubit-executor = "^0.11"
+qubit-rayon-executor = { version = "^0.11", features = ["async-wait"] }
 tokio = { version = "1.54", features = ["macros", "rt-multi-thread"] }
 ```
 

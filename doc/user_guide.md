@@ -1,6 +1,6 @@
 # Qubit Rayon Executor User Guide
 
-[中文版](user_guide.zh_CN.md) | Applies to `qubit-rayon-executor` `^0.10` and Rust 1.94+
+[中文版](user_guide.zh_CN.md) | Applies to `qubit-rayon-executor` `^0.11` and Rust 1.94+
 
 ## Purpose and Audience
 
@@ -50,8 +50,8 @@ Add both crates from crates.io. The submission trait is provided by
 
 ```toml
 [dependencies]
-qubit-executor = "^0.10"
-qubit-rayon-executor = "^0.10"
+qubit-executor = "^0.11"
+qubit-rayon-executor = "^0.11"
 ```
 
 The examples below can be checked against the current source checkout with
@@ -123,8 +123,8 @@ Tokio APIs and therefore requires a Tokio runtime:
 
 ```toml
 [dependencies]
-qubit-executor = "^0.10"
-qubit-rayon-executor = { version = "^0.10", features = ["async-wait"] }
+qubit-executor = "^0.11"
+qubit-rayon-executor = { version = "^0.11", features = ["async-wait"] }
 tokio = { version = "1.54", features = ["macros", "rt-multi-thread"] }
 ```
 

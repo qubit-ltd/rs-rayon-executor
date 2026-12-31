@@ -13,9 +13,9 @@ dependencies = [
 
 [[package]]
 name = "bitflags"
-version = "2.13.3"
+version = "2.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b5a669bcc736fea33ebf6dd91582933f8a3a409fec6b08e0a36d401736a86a6"
+checksum = "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf"
 
 [[package]]
 name = "cfg-if"
@@ -155,9 +155,9 @@ dependencies = [
 
 [[package]]
 name = "qubit-clock"
-version = "0.14.2"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0c8be1696187486fae568a22ef9e6dbbaa81130420e27328b03d5635ca0d4a8"
+checksum = "487e82c60a3d5b1f3341f15a029c3811b24bb436fa934ddec5576e39896f1a47"
 dependencies = [
  "qubit-atomic",
  "qubit-collections",
@@ -166,18 +166,18 @@ dependencies = [
 
 [[package]]
 name = "qubit-collections"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "169854a5291bbf5e34508f2aa42a45bb4125b6cb7f4af49e95da046414fcf0ec"
+checksum = "c5db711bd0ca51f87f1159ff6657d40e8b2273e0d3afc4b288c2642d1efcc929"
 dependencies = [
  "hashbrown",
 ]
 
 [[package]]
 name = "qubit-executor"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c74a8c1e20379e7f7bd98d3e4ab5bd33cd6284f9161e736c4238e43e17c6768f"
+checksum = "66f7f5da5f432469e9cbea431b2b69e64622036ab6e912ab8c7af6aa77be1189"
 dependencies = [
  "log",
  "oneshot",
@@ -208,9 +208,9 @@ checksum = "c5ab0266afad3fb69b8d4bbf4eb3c98ea00be7d19673c6feec574bab97fd2212"
 
 [[package]]
 name = "qubit-lock"
-version = "0.15.1"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1ee37599c42a08c644e5187e77339d7c73cc4febe2eda725c82fc1f07ee64c0"
+checksum = "1b0ebc4778e9a142f671b7391a1f832aba4bc8de767712c8c5ef577da6fa55ad"
 dependencies = [
  "parking_lot",
  "qubit-clock",
@@ -218,7 +218,7 @@ dependencies = [
 
 [[package]]
 name = "qubit-rayon-executor"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "parking_lot",
  "qubit-executor",
@@ -231,9 +231,9 @@ dependencies = [
 
 [[package]]
 name = "qubit-state-machine"
-version = "0.12.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "984ecfd88d00691da52b31aee3f2972d8f8ff7849ae04d70db8d183f345b19f0"
+checksum = "b2ccbdba1cce60487b0ab2fc7cf8d69cf4f06b23a3cdf3b2cae347facef36f1a"
 dependencies = [
  "qubit-fast-cas",
  "thiserror",
@@ -320,9 +320,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.157"
+version = "1.0.158"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+checksum = "32677bed4724cf5acfc0a6e253be59bdf934239bd35e0e5f7c67966db69bf39a"
 dependencies = [
  "itoa",
  "memchr",
@@ -339,9 +339,9 @@ checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 
 [[package]]
 name = "syn"
-version = "3.0.12"
+version = "3.0.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+checksum = "eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -350,18 +350,18 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.27"
+version = "2.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
+checksum = "4dc5c747d4823c24c0773989248e657999da4f3e6eba09d54d797c5f3f74dced"
 dependencies = [
  "thiserror-impl",
 ]
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.27"
+version = "2.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
+checksum = "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d"
 dependencies = [
  "proc-macro2",
  "quote",
